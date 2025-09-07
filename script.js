@@ -19,3 +19,18 @@ function showData(dataArray) {
 }
 
 // Escribe el código necesario para realizar el fetch al archivo con los datos y mostrar los estudiantes con la función showData
+document.addEventListener("DOMContentLoaded", () => {
+  const contenedor = document.getElementById("lista-personas");
+
+  fetch("json/data.json")
+    .then(response => response.json())
+    .then(data => {
+      // recorremos el array de estudiantes
+      data.students.forEach(estudiante => {
+        const p = document.createElement("p");
+        p.textContent = `${estudiante.name} ${estudiante.lastname}`;
+        contenedor.appendChild(p);
+      });
+    })
+    .catch(error => console.error("Error al cargar JSON:", error));
+});
